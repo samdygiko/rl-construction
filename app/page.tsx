@@ -1,8 +1,14 @@
 import Image from "next/image";
 import Divider from "@/components/Divider";
+import ContactForm, { WhatsAppGlyph } from "@/components/ContactForm";
 
 const TEL = "07808 905661";
 const TEL_HREF = "tel:+447808905661";
+const WHATSAPP_HREF =
+  "https://wa.me/447808905661?text=" +
+  encodeURIComponent(
+    "Hi R L Construction — I'd like to enquire about some property work.",
+  );
 
 const PHOTO_HERO = {
   // Garden patio with red-brick raised wall and pale slabs — match to GBP photo (a).
@@ -80,19 +86,29 @@ export default function Home() {
           >
             R<span className="text-iron">L</span>
           </a>
-          <div className="flex items-center gap-5 md:gap-7">
+          <div className="flex items-center gap-3 md:gap-5">
             <a
               href="#contact"
               className="hidden sm:inline-block label text-ink/80 hover:text-iron transition-colors"
             >
-              Get in touch
+              Send a message
+            </a>
+            <a
+              href={WHATSAPP_HREF}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Message R L Construction on WhatsApp"
+              className="inline-flex items-center justify-center w-8 h-8 md:w-9 md:h-9 rounded-full border border-iron text-iron hover:bg-iron hover:text-limewash transition-colors"
+            >
+              <WhatsAppGlyph className="w-[15px] h-[15px]" />
             </a>
             <a
               href={TEL_HREF}
               className="inline-flex items-center gap-2 rounded-full bg-iron text-limewash px-3.5 md:px-4 h-8 md:h-9 text-[12px] md:text-[13px] tabular tracking-[0.02em] font-medium hover:bg-ink transition-colors"
             >
               <span aria-hidden>·</span>
-              <span>Call {TEL}</span>
+              <span className="hidden sm:inline">Call {TEL}</span>
+              <span className="sm:hidden">Call</span>
             </a>
           </div>
         </div>
@@ -301,7 +317,30 @@ export default function Home() {
 
       <Divider motif="level" />
 
-      {/* ── 6. Contact (sage footer plate) ──────────────────── */}
+      {/* ── 6. Send a message (contact form) ────────────────── */}
+      <section
+        id="message"
+        className="mx-auto max-w-[1280px] px-6 md:px-10 py-14 md:py-24"
+      >
+        <div className="grid grid-cols-12 gap-x-6 md:gap-x-10 mb-10 md:mb-14">
+          <p className="label text-iron col-span-12 md:col-span-3">
+            06 · Send a message
+          </p>
+          <h2 className="col-span-12 md:col-span-9 font-display text-[32px] md:text-[48px] leading-[1.05] tracking-tight text-balance">
+            Tell us a little about the job —{" "}
+            <span className="italic">we&rsquo;ll come back over WhatsApp</span>.
+          </h2>
+        </div>
+        <div className="grid grid-cols-12 gap-x-6 md:gap-x-10">
+          <div className="col-span-12 md:col-span-8 md:col-start-3">
+            <ContactForm />
+          </div>
+        </div>
+      </section>
+
+      <Divider motif="bricks" />
+
+      {/* ── 7. Contact (sage footer plate) ──────────────────── */}
       <section
         id="contact"
         className="bg-sage text-limewash mt-6 md:mt-10"
@@ -318,7 +357,31 @@ export default function Home() {
               >
                 Call <span className="tabular">{TEL}</span>
               </a>
-              <p className="mt-8 text-limewash/85 text-[17px] md:text-[20px] leading-snug font-display">
+              <div className="mt-8 flex flex-col sm:flex-row gap-3 sm:gap-4">
+                <a
+                  href={TEL_HREF}
+                  className="inline-flex items-center justify-center gap-2 bg-limewash text-sage px-5 md:px-6 h-12 md:h-13 rounded-full text-[14px] md:text-[15px] font-medium tracking-[0.02em] hover:bg-stone transition-colors"
+                >
+                  <span aria-hidden>·</span>
+                  <span>Call now</span>
+                </a>
+                <a
+                  href={WHATSAPP_HREF}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 border border-limewash/70 text-limewash px-5 md:px-6 h-12 md:h-13 rounded-full text-[14px] md:text-[15px] font-medium tracking-[0.02em] hover:bg-limewash hover:text-sage transition-colors"
+                >
+                  <WhatsAppGlyph className="w-[15px] h-[15px]" />
+                  <span>Message on WhatsApp</span>
+                </a>
+                <a
+                  href="#message"
+                  className="inline-flex items-center justify-center gap-2 text-limewash/80 px-2 h-12 md:h-13 text-[14px] md:text-[15px] underline underline-offset-[6px] decoration-limewash/30 hover:decoration-limewash transition"
+                >
+                  Or send a message
+                </a>
+              </div>
+              <p className="mt-10 text-limewash/85 text-[17px] md:text-[20px] leading-snug font-display">
                 Shepherd Ct, Yeovil <span className="tabular">BA21 3FZ</span>
               </p>
               <p className="mt-3 text-limewash/70 text-[15px] md:text-[17px] italic">
