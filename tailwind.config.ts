@@ -9,8 +9,19 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        background: "var(--background)",
-        foreground: "var(--foreground)",
+        limewash: "#F2ECE0",
+        ink: "#14130F",
+        iron: "#8A3A2C",
+        sage: "#4F5B43",
+        stone: "#C9BEAA",
+      },
+      fontFamily: {
+        display: ["var(--font-instrument)", "ui-serif", "Georgia", "serif"],
+        sans: ["var(--font-geist-sans)", "ui-sans-serif", "system-ui", "sans-serif"],
+      },
+      letterSpacing: {
+        label: "0.08em",
+        tightx: "-0.01em",
       },
     },
   },
